@@ -1,5 +1,6 @@
 ---
 import CreativeGallery from "@/components/CreativeGallery.astro";
+import FigureViewer from "@/components/FigureViewer.astro";
 import dreamFaded from "@/assets/creative/visual/dream-faded.png";
 import evaAct from "@/assets/creative/visual/eva-act.png";
 import fogHill from "@/assets/creative/visual/fog-hill.png";
@@ -25,95 +26,150 @@ import type { CreativeWork } from "@/components/CreativeGallery.astro";
 const visualWorks: CreativeWork[] = [
 	{
 		title: "Fog Hill",
+		bilibiliTitle: "[MAD-Trap] FogHill / 霧山五行",
 		image: fogHill,
 		type: "Video",
 		href: "https://www.bilibili.com/video/BV19p4y1v7fp/",
 	},
 	{
 		title: "Mao",
+		bilibiliTitle: "【练习稿】又是毛概",
 		image: mao,
 		type: "Video",
 		href: "https://www.bilibili.com/video/BV1PK411P71E/",
 	},
 	{
 		title: "EVA — ACT",
+		bilibiliTitle: "[AMV-燃向-SAWA] Evangelion:0.00 逃げちゃだめだ！",
 		image: evaAct,
 		type: "Video",
 		href: "https://www.bilibili.com/video/BV1GC4y1h7Q4/",
 	},
-	{ title: "Malfunction", image: malfunction, type: "Poster" },
+	{
+		title: "Malfunction",
+		image: malfunction,
+		type: "Poster",
+	},
 	{
 		title: "Dream Faded",
+		bilibiliTitle: "夢醒記",
 		image: dreamFaded,
 		type: "Video",
 		href: "https://www.bilibili.com/video/BV1iz4y1U7cc/",
 	},
 	{
 		title: "Love Syndrome",
+		bilibiliTitle: "[MAD-SAWA] Love Syndrome / Kuzu no Honkai",
 		image: loveSyndrome,
 		type: "Video",
 		href: "https://www.bilibili.com/video/BV1Vh411d7XV/",
 	},
 	{
 		title: "HUMAN RADIO I — Midnight Blue",
+		bilibiliTitle: "[人类灵感电台/HUMAN RADIO #1] Midnight Blue",
 		image: radio1,
 		type: "Video",
 		href: "https://www.bilibili.com/video/BV1pt4y1X7kS/",
 	},
 	{
 		title: "HUMAN RADIO II — She Used to Say",
+		bilibiliTitle: "[人类灵感电台/HUMAN RADIO #2] She Used to Say",
 		image: radio2,
 		type: "Video",
 		href: "https://www.bilibili.com/video/BV1kv411C7T7/",
 	},
 	{
 		title: "HUMAN RADIO III — I'm Not Lonely, I'm Alone",
+		bilibiliTitle: "独自一人记得狂欢",
 		image: radio3,
 		type: "Video",
 		href: "https://www.bilibili.com/video/BV1JP4y1y7c1/",
 	},
 ];
 
+// Capture settings come from the JPEGs. Map coordinates identify the places named in the titles.
 const photographs: CreativeWork[] = [
 	{
 		title: "Erhai Lake — Dali, Yunnan",
+		tags: ["Dali, Yunnan"],
+		exif: "7 mm · f/2.4 · 1/976 s · ISO 25",
+		mapCoordinates: "25.763°N, 100.188°E",
 		image: erhaiLake,
 		type: "Photograph",
 		alt: "Erhai Lake in Dali, Yunnan",
 	},
 	{
 		title: "Cangshan — Dali, Yunnan",
+		tags: ["Dali, Yunnan"],
+		exif: "7 mm · f/2.4 · 1/2134 s · ISO 25",
+		mapCoordinates: "25.649°N, 100.098°E",
 		image: cangshan,
 		type: "Photograph",
 		alt: "Cangshan mountain in Dali, Yunnan",
 	},
 	{
 		title: "Dianchi Lake — Kunming, Yunnan",
+		tags: ["Kunming, Yunnan"],
+		exif: "7 mm · f/2.4 · 1/384 s · ISO 25",
+		mapCoordinates: "24.801°N, 102.671°E",
 		image: dianchiLake,
 		type: "Photograph",
 		alt: "Dianchi Lake in Kunming, Yunnan",
 	},
 	{
 		title: "Sky Above Wuhan University",
+		tags: ["Wuhan University"],
+		exif: "7 mm · f/2.4 · 1/947 s · ISO 25",
+		mapCoordinates: "30.541°N, 114.361°E",
 		image: whuSky,
 		type: "Photograph",
 	},
-	{ title: "Hong Kong", image: hongKong, type: "Photograph" },
-	{ title: "Macao", image: macao, type: "Photograph" },
+	{
+		title: "Hong Kong",
+		tags: ["Hong Kong"],
+		exif: "7 mm · f/2.4 · 1/1690 s · ISO 25",
+		mapCoordinates: "22.278°N, 114.175°E",
+		image: hongKong,
+		type: "Photograph",
+	},
+	{
+		title: "Macao",
+		tags: ["Macao"],
+		exif: "7 mm · f/2.4 · 1/1358 s · ISO 25",
+		mapCoordinates: "22.201°N, 113.546°E",
+		image: macao,
+		type: "Photograph",
+	},
 	{
 		title: "Trees by Shenzhen Bay",
+		tags: ["Shenzhen Bay"],
+		exif: "5.4 mm · f/1.8 · 1/33 s · ISO 640",
+		mapCoordinates: "22.499°N, 113.970°E",
 		image: shenzhenBay,
 		type: "Photograph",
 		alt: "Trees by Shenzhen Bay in Shenzhen",
 	},
 	{
 		title: "Clouds on the Way Home — LIESMARS",
+		tags: ["LIESMARS"],
+		exif: "7 mm · f/2.4 · 1/50 s · ISO 40",
+		mapCoordinates: "30.529°N, 114.355°E",
 		image: liesmarsClouds,
 		type: "Photograph",
 	},
-	{ title: "Ganzhou, Jiangxi", image: ganzhou, type: "Photograph" },
+	{
+		title: "Ganzhou, Jiangxi",
+		tags: ["Ganzhou, Jiangxi"],
+		exif: "7 mm · f/2.4 · 1/50 s · ISO 25",
+		mapCoordinates: "25.847°N, 114.933°E",
+		image: ganzhou,
+		type: "Photograph",
+	},
 	{
 		title: "Autumn at Wuhan University",
+		tags: ["Wuhan University"],
+		exif: "7 mm · f/2.4 · 1/50 s · ISO 40",
+		mapCoordinates: "30.541°N, 114.361°E",
 		image: whuAutumn,
 		type: "Photograph",
 	},
@@ -144,7 +200,7 @@ const meta = {
 				<span class="section-count">{photographs.length}</span>
 			</h2>
 		</div>
-		<CreativeGallery works={photographs} eagerIndexes={[0, 4, 7]} />
+		<CreativeGallery works={photographs} eagerIndexes={[0, 1, 2]} />
 	</section>
 
 	<section id="visual-works" class="creative-archive" aria-labelledby="visual-works-title">
@@ -156,4 +212,5 @@ const meta = {
 		</div>
 		<CreativeGallery works={visualWorks} />
 	</section>
+	<FigureViewer />
 </PageLayout>

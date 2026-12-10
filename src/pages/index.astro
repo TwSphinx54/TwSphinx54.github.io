@@ -23,6 +23,13 @@ const personalPhilosophyHtml = homeEntry.data.personalPhilosophyHtml ?? "";
 const academicServices = homeEntry.data.academicServices;
 const honors = homeEntry.data.honors;
 
+const serviceGroups = new Map<string, typeof academicServices>();
+for (const service of academicServices) {
+	const group = serviceGroups.get(service.role);
+	if (group) group.push(service);
+	else serviceGroups.set(service.role, [service]);
+}
+
 type PublicationResolved = Omit<(typeof publicationsEditable)[number], "venueLogo"> & {
 	venueLogo: ImageMetadata | null;
 };
@@ -356,39 +363,43 @@ const newsRest = newsItems.slice(NEWS_PREVIEW_COUNT);
 		}
 	</section>
 
-	<section id="service" class="mt-8 rounded-2xl pr-6 pb-6" aria-label="Academic Service">
-		<h2 class="title mb-3 text-xl">Academic Service</h2>
-
-		{
-			academicServices.length > 0 ? (
-				<div class="service-list">
-					{academicServices.map((service) => (
-						<div class="service-item">
-							<div class="service-item__year">{service.year}</div>
-							<div class="service-item__content">
-								<div class="service-item__role">{service.role}</div>
-								<div class="service-item__venue">
-									{service.venueLink ? (
-										<a
-											class="cactus-link"
-											href={service.venueLink}
-											target="_blank"
-											rel="noopener"
-											aria-label={`${service.venue} - ${service.role}`}
-										>
-											{service.venue}
-										</a>
-									) : (
-										<span>{service.venue}</span>
-									)}
-								</div>
-							</div>
+	{
+		serviceGroups.size > 0 && (
+			<section id="service" aria-labelledby="service-heading">
+				<h2 id="service-heading" class="title">
+					Academic Service
+				</h2>
+				<dl class="service-list">
+					{[...serviceGroups].map(([role, services]) => (
+						<div class="service-group">
+							<dt>{role}</dt>
+							<dd>
+								<ul>
+									{services.map(({ venue, shortName, venueLink, year }) => (
+										<li>
+											{venueLink ? (
+												<a
+													class="cactus-link"
+													href={venueLink}
+													target="_blank"
+													rel="noopener"
+													title={venue}
+												>
+													{shortName ?? `${venue} (${year})`}
+												</a>
+											) : (
+												(shortName ?? `${venue} (${year})`)
+											)}
+										</li>
+									))}
+								</ul>
+							</dd>
 						</div>
 					))}
-				</div>
-			) : null
-		}
-	</section>
+				</dl>
+			</section>
+		)
+	}
 
 	{
 		personalPhilosophyHtml.trim() ? (

@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import ProjectImage from "@/components/projects/ProjectImage.astro";
 import ProjectHero from "@/components/ProjectHero.astro";
 import ProjectLayout from "@/layouts/Project.astro";
 import intro from "@/assets/projects/samatcher/sec1_intro.png";
@@ -45,7 +45,6 @@ const bibtex = `@article{pan2026samatcher,
   journal={arXiv preprint arXiv:2606.03406},
   year={2026}
 }`;
-const cross = ["tl", "tr", "bl", "br"];
 const matchingRows = [
 	["CON+NN", "None", "28.07 43.91 58.91 49.80 66.60 74.80 77.80 49.80 58.20 67.25 70.76 9.77"],
 	["CON+NN", "+OETR", "30.74 47.70 63.45 52.00 72.40 79.80 84.20 52.00 62.20 72.10 75.66 14.27"],
@@ -169,13 +168,11 @@ const matchingRows = [
 				</p>
 				<figure class="abstract-figure">
 					<div class="figure-media">
-						{
-							cross.map((p) => (
-								<span class={`figure-cross figure-cross--${p}`} aria-hidden="true">
-									+
-								</span>
-							))
-						}<Image src={intro} alt="Motivation for co-visible region modeling" loading="eager" />
+						<ProjectImage
+							src={intro}
+							alt="Motivation for co-visible region modeling"
+							loading="eager"
+						/>
 					</div><figcaption>
 						<strong>Fig. 1.</strong> Large scale differences create pixel-level confusion. Explicit co-visible
 						regions retain mutually supported content and constrain matching to geometrically meaningful
@@ -189,13 +186,7 @@ const matchingRows = [
 			<div class="section-label"><span>02</span><h2 id="method-heading">Method</h2></div>
 			<figure class="wide-figure">
 				<div class="figure-media">
-					{
-						cross.map((p) => (
-							<span class={`figure-cross figure-cross--${p}`} aria-hidden="true">
-								+
-							</span>
-						))
-					}<Image src={pipeline} alt="SAMatcher framework" loading="lazy" />
+					<ProjectImage src={pipeline} alt="SAMatcher framework" loading="lazy" />
 				</div><figcaption>
 					<strong>Fig. 2.</strong>
 					<strong>Overview of SAMatcher.</strong> A shared encoder extracts both views; symmetric fusion
@@ -205,13 +196,7 @@ const matchingRows = [
 			</figure>
 			<figure class="detail-figure">
 				<div class="figure-media">
-					{
-						cross.map((p) => (
-							<span class={`figure-cross figure-cross--${p}`} aria-hidden="true">
-								+
-							</span>
-						))
-					}<Image src={symfuser} alt="Symmetric cross-view fuser" loading="lazy" />
+					<ProjectImage src={symfuser} alt="Symmetric cross-view fuser" loading="lazy" />
 				</div><figcaption>
 					<strong>Fig. 3.</strong>
 					<strong>Symmetric cross-view feature interaction.</strong> Paired views are treated as interacting
@@ -343,13 +328,12 @@ const matchingRows = [
 			<div class="results-grid">
 				<figure class="compact paired-result">
 					<div class="figure-media">
-						{
-							cross.map((p) => (
-								<span class={`figure-cross figure-cross--${p}`} aria-hidden="true">
-									+
-								</span>
-							))
-						}<Image src={comparison} alt="Relative performance gains" loading="lazy" width={1200} />
+						<ProjectImage
+							src={comparison}
+							alt="Relative performance gains"
+							loading="lazy"
+							width={1200}
+						/>
 					</div><figcaption>
 						<strong>Fig. 4.</strong> Ridge-style relative gains on MegaDepth. SAMatcher improves every
 						evaluated matching configuration more consistently than the box-only OETR prior.
@@ -357,13 +341,7 @@ const matchingRows = [
 				</figure>
 				<figure class="paired-result">
 					<div class="figure-media">
-						{
-							cross.map((p) => (
-								<span class={`figure-cross figure-cross--${p}`} aria-hidden="true">
-									+
-								</span>
-							))
-						}<Image src={masks} alt="Co-visible masks" loading="lazy" width={1400} />
+						<ProjectImage src={masks} alt="Co-visible masks" loading="lazy" width={1400} />
 					</div><figcaption>
 						<strong>Fig. 5.</strong> OETR box predictions versus SAMatcher masks. The learned masks follow
 						mutually visible content under large viewpoint changes and partial overlap.
@@ -371,13 +349,7 @@ const matchingRows = [
 				</figure>
 				<figure class="wide">
 					<div class="figure-media">
-						{
-							cross.map((p) => (
-								<span class={`figure-cross figure-cross--${p}`} aria-hidden="true">
-									+
-								</span>
-							))
-						}<Image src={boxes} alt="Region-guided matching" loading="lazy" width={1400} />
+						<ProjectImage src={boxes} alt="Region-guided matching" loading="lazy" width={1400} />
 					</div><figcaption>
 						<strong>Fig. 6.</strong> Region-guided correspondence comparison. Green and red lines denote
 						correct and incorrect matches; SAMatcher retains valid support where coarse boxes are missing
@@ -386,13 +358,12 @@ const matchingRows = [
 				</figure>
 				<figure class="wide">
 					<div class="figure-media">
-						{
-							cross.map((p) => (
-								<span class={`figure-cross figure-cross--${p}`} aria-hidden="true">
-									+
-								</span>
-							))
-						}<Image src={corefine} alt="Mask and box co-refinement" loading="lazy" width={1800} />
+						<ProjectImage
+							src={corefine}
+							alt="Mask and box co-refinement"
+							loading="lazy"
+							width={1800}
+						/>
 					</div><figcaption>
 						<strong>Fig. 7.</strong> Masks favor recall and boxes provide compact localization. Their
 						intersection suppresses over-extended predictions and yields a more reliable co-visible region.
@@ -400,13 +371,7 @@ const matchingRows = [
 				</figure>
 				<figure class="wide">
 					<div class="figure-media">
-						{
-							cross.map((p) => (
-								<span class={`figure-cross figure-cross--${p}`} aria-hidden="true">
-									+
-								</span>
-							))
-						}<Image
+						<ProjectImage
 							src={generalization}
 							alt="Zero-shot generalization"
 							loading="lazy"

@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import ProjectImage from "@/components/projects/ProjectImage.astro";
 import ProjectHero from "@/components/ProjectHero.astro";
 import ProjectLayout from "@/layouts/Project.astro";
 import introImage from "@/assets/projects/savla/intro.png";
@@ -49,7 +49,6 @@ const affiliations = [
 	"Institute of Information Engineering, Chinese Academy of Sciences",
 	"School of Electrical and Electronic Engineering, Nanyang Technological University",
 ];
-const corners = ["tl", "tr", "bl", "br"];
 
 const results = [
 	{
@@ -140,14 +139,7 @@ const bibtex = `@inproceedings{pan2026savla,
 				</p>
 				<figure class="abstract-figure">
 					<div class="figure-media">
-						{
-							corners.map((corner) => (
-								<span class={`figure-cross figure-cross--${corner}`} aria-hidden="true">
-									+
-								</span>
-							))
-						}
-						<Image
+						<ProjectImage
 							src={introImage}
 							alt="Spatial inductive bias collapse and preservation in SA-VLA"
 							loading="eager"
@@ -166,14 +158,11 @@ const bibtex = `@inproceedings{pan2026savla,
 			<div class="method-figures">
 				<figure class="method-figure method-figure--overview">
 					<div class="figure-media">
-						{
-							corners.map((corner) => (
-								<span class={`figure-cross figure-cross--${corner}`} aria-hidden="true">
-									+
-								</span>
-							))
-						}
-						<Image src={overviewImage} alt="Overview of the SA-VLA framework" loading="lazy" />
+						<ProjectImage
+							src={overviewImage}
+							alt="Overview of the SA-VLA framework"
+							loading="lazy"
+						/>
 					</div>
 					<figcaption>
 						<strong>Fig. 2.</strong>
@@ -184,14 +173,7 @@ const bibtex = `@inproceedings{pan2026savla,
 				</figure>
 				<figure class="method-figure">
 					<div class="figure-media">
-						{
-							corners.map((corner) => (
-								<span class={`figure-cross figure-cross--${corner}`} aria-hidden="true">
-									+
-								</span>
-							))
-						}
-						<Image src={fusionImage} alt="Spatial token fusion module" loading="lazy" />
+						<ProjectImage src={fusionImage} alt="Spatial token fusion module" loading="lazy" />
 					</div>
 					<figcaption>
 						<strong>Fig. 3.</strong> Visual tokens attend to multi-view spatial tokens through unidirectional
@@ -385,12 +367,7 @@ const bibtex = `@inproceedings{pan2026savla,
 						<figure class={`result-card result-card--${index}`}>
 							<>
 								<div class="figure-media">
-									{corners.map((corner) => (
-										<span class={`figure-cross figure-cross--${corner}`} aria-hidden="true">
-											+
-										</span>
-									))}
-									<Image src={result.image} alt={result.alt} loading="lazy" />
+									<ProjectImage src={result.image} alt={result.alt} loading="lazy" />
 								</div>
 								<figcaption>
 									<strong>Fig. {index + 4}.</strong> {result.caption}
@@ -466,12 +443,7 @@ const bibtex = `@inproceedings{pan2026savla,
 					results.slice(4).map((result) => (
 						<figure class="result-card result-card--reward">
 							<div class="figure-media">
-								{corners.map((corner) => (
-									<span class={`figure-cross figure-cross--${corner}`} aria-hidden="true">
-										+
-									</span>
-								))}
-								<Image src={result.image} alt={result.alt} loading="lazy" />
+								<ProjectImage src={result.image} alt={result.alt} loading="lazy" />
 							</div>
 							<figcaption>
 								<strong>Fig. 8.</strong> {result.caption}

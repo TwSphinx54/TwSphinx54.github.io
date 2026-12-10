@@ -424,6 +424,8 @@ const coord = (arm: number, row: number, value: number) => {
 	.plus-chart th,
 	.plus-chart td {
 		padding: 5px 8px;
+	}
+	.plus-chart :is(thead tr, tbody tr:not(:last-child)) > :is(th, td) {
 		border-bottom: 1px solid var(--line);
 	}
 	.plus-chart th:first-child {

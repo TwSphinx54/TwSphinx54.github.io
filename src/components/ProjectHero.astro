@@ -84,7 +84,11 @@ const { year, title, authors, affiliations, notes = [], venue, links } = Astro.p
 			)
 		}
 	</p>
-	<div class="project-links">
+	<nav
+		class="project-links"
+		aria-label="Project resources"
+		style={`--project-link-count: ${links.length}`}
+	>
 		{
 			links.map((link) => (
 				<a
@@ -95,11 +99,14 @@ const { year, title, authors, affiliations, notes = [], venue, links } = Astro.p
 				>
 					<Icon name={link.icon} aria-hidden="true" />
 					<span>{link.label}</span>
-					<Icon name="lucide:arrow-up-right" aria-hidden="true" />
+					<Icon
+						name={link.href.startsWith("#") ? "lucide:arrow-down" : "lucide:arrow-up-right"}
+						aria-hidden="true"
+					/>
 				</a>
 			))
 		}
-	</div>
+	</nav>
 </header>
 
 <style>
@@ -172,28 +179,39 @@ const { year, title, authors, affiliations, notes = [], venue, links } = Astro.p
 		font-size: 12px;
 	}
 	.project-links {
+		--project-link-width: 116px;
 		display: flex;
 		flex-wrap: wrap;
+		width: calc(var(--project-link-count) * (var(--project-link-width) + 1px) + 1px);
+		max-width: 100%;
+		gap: 1px;
 		margin-top: 34px;
-		border-block: 1px solid var(--line);
+		border: 1px solid var(--line-strong);
+		background: var(--line);
+		background-clip: padding-box;
 	}
 	.project-link {
 		display: grid;
-		grid-template-columns: 16px 1fr auto;
-		min-width: 150px;
+		flex: 1 1 var(--project-link-width);
+		grid-template-columns: 14px minmax(0, 1fr) 12px;
+		min-width: min(var(--project-link-width), 100%);
+		min-height: 44px;
 		align-items: center;
-		gap: 9px;
-		padding: 13px 14px;
-		border-right: 1px solid var(--line);
+		gap: 8px;
+		padding: 10px 12px;
+		background: var(--paper);
 		font: 10px var(--font-mono);
 	}
 	.project-link :global(svg) {
-		width: 14px;
-		height: 14px;
+		width: 100%;
+		height: auto;
 	}
 	.project-link:hover {
 		background: var(--ink);
 		color: var(--paper);
+	}
+	.project-link:focus-visible {
+		outline-offset: -3px;
 	}
 	@media (max-width: 1024px) {
 		h1 {
@@ -201,14 +219,12 @@ const { year, title, authors, affiliations, notes = [], venue, links } = Astro.p
 			overflow-wrap: anywhere;
 		}
 	}
-	@media (max-width: 560px) {
+	@media (max-width: 640px) {
 		.project-links {
-			display: grid;
-			grid-template-columns: 1fr 1fr;
+			width: 100%;
 		}
 		.project-link {
-			min-width: 0;
-			border-bottom: 1px solid var(--line);
+			flex-basis: calc(50% - 0.5px);
 		}
 	}
 </style>

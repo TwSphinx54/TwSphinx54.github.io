@@ -221,11 +221,13 @@ Include important paper tables rather than replacing all quantitative evidence w
 
 ## 5. Figures and media
 
-Use Astro's asset pipeline for images:
+Use the shared `ProjectImage` component for raster figures. It uses Astro's asset pipeline for the inline image and opens the original in the shared viewer.
 
 ```astro
-import figure from "@/assets/projects/<slug>/figure.png"; ...
-<Image src={figure} alt="Specific description of the figure" loading="lazy" />
+import ProjectImage from "@/components/projects/ProjectImage.astro";
+import figure from "@/assets/projects/<slug>/figure.png";
+// ...
+<ProjectImage src={figure} alt="Specific description of the figure" loading="lazy" />
 ```
 
 Use `loading="eager"` only for the leading abstract figure. Other images should normally be lazy-loaded.
@@ -241,7 +243,7 @@ Use `loading="eager"` only for the leading abstract figure. Other images should 
 - Every visible figure caption begins with `Fig. x.` and is numbered consecutively in webpage display order, starting from `Fig. 1.`. Do not inherit skipped, appendix, or supplementary figure numbers from the paper.
 - Give separate diagrams or plots separate `<figure>` elements and numbers. A multi-panel group may share one number only when its panels form one semantic comparison and use one caption; do not combine unrelated media merely to preserve paper numbering.
 - Caption wording should be based on the paper caption but edited for web readability and nearby context.
-- The four theme-color corner crosses appear immediately on figure hover, without a fade. The image itself does not animate on hover.
+- On hover or keyboard focus, the shared component exposes its enlarge icon. The inline image stays still and sharp.
 - In light mode, white figure backgrounds may use the established blending behavior to merge with the page. In dark mode, preserve a readable white image canvas when blending would damage the figure.
 
 Do not import unused media. After implementation, verify that every file in `src/assets/projects/<slug>/` is referenced.

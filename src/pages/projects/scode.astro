@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import ProjectImage from "@/components/projects/ProjectImage.astro";
 import ProjectHero from "@/components/ProjectHero.astro";
 import ProjectLayout from "@/layouts/Project.astro";
 import intro from "@/assets/projects/scode/intro.png";
@@ -50,7 +50,6 @@ const links = [
 		icon: "lucide:book-open",
 	},
 ];
-const corners = ["tl", "tr", "bl", "br"];
 const bibtex = `@article{pan2025scode,
   title={Scale-aware Co-visible Region Detection for Image Matching},
   author={Pan, Xu and Xia, Zimin and Zheng, Xianwei},
@@ -134,13 +133,7 @@ const matchingRows = [
 				</p>
 				<figure class="abstract-figure">
 					<div class="figure-media">
-						{
-							corners.map((p) => (
-								<span class={`figure-cross figure-cross--${p}`} aria-hidden="true">
-									+
-								</span>
-							))
-						}<Image
+						<ProjectImage
 							src={intro}
 							alt="Direct point matching and hierarchical SCoDe matching"
 							loading="eager"
@@ -159,13 +152,7 @@ const matchingRows = [
 			<div class="section-label"><span>02</span><h2 id="method-heading">Method</h2></div>
 			<figure class="pipeline-figure">
 				<div class="figure-media">
-					{
-						corners.map((p) => (
-							<span class={`figure-cross figure-cross--${p}`} aria-hidden="true">
-								+
-							</span>
-						))
-					}<Image src={pipeline} alt="SCoDe architecture" loading="lazy" />
+					<ProjectImage src={pipeline} alt="SCoDe architecture" loading="lazy" />
 				</div><figcaption>
 					<strong>Fig. 2.</strong>
 					<strong>SCoDe architecture.</strong> A shared CNN encoder produces paired features; Scale Head
@@ -175,13 +162,7 @@ const matchingRows = [
 			</figure>
 			<figure class="sha-figure">
 				<div class="figure-media">
-					{
-						corners.map((p) => (
-							<span class={`figure-cross figure-cross--${p}`} aria-hidden="true">
-								+
-							</span>
-						))
-					}<Image src={sha} alt="Scale Head Attention" loading="lazy" />
+					<ProjectImage src={sha} alt="Scale Head Attention" loading="lazy" />
 				</div><figcaption>
 					<strong>Fig. 3.</strong> Scale Head Cross-Attention alternates the query view and projects features
 					through convolution groups with different receptive-field scales.
@@ -190,13 +171,7 @@ const matchingRows = [
 			<div class="method-pair">
 				<figure>
 					<div class="figure-media equal-method">
-						{
-							corners.map((p) => (
-								<span class={`figure-cross figure-cross--${p}`} aria-hidden="true">
-									+
-								</span>
-							))
-						}<Image src={decoder} alt="Learnable query decoder" loading="lazy" />
+						<ProjectImage src={decoder} alt="Learnable query decoder" loading="lazy" />
 					</div><figcaption>
 						<strong>Fig. 4.</strong> The decoder combines self-correlation among learnable queries with
 						cross-attention to scale-aware paired features.
@@ -204,13 +179,7 @@ const matchingRows = [
 				</figure>
 				<figure>
 					<div class="figure-media equal-method">
-						{
-							corners.map((p) => (
-								<span class={`figure-cross figure-cross--${p}`} aria-hidden="true">
-									+
-								</span>
-							))
-						}<Image src={confidence} alt="Co-visible confidence head" loading="lazy" />
+						<ProjectImage src={confidence} alt="Co-visible confidence head" loading="lazy" />
 					</div><figcaption>
 						<strong>Fig. 5.</strong> Co-visible confidence combines pseudo-cosine similarity with a learnable
 						binary regression branch, allowing the model to reject image pairs without valid shared content.
@@ -385,13 +354,7 @@ const matchingRows = [
 			<div class="results-grid">
 				<figure class="wide">
 					<div class="figure-media">
-						{
-							corners.map((p) => (
-								<span class={`figure-cross figure-cross--${p}`} aria-hidden="true">
-									+
-								</span>
-							))
-						}<Image
+						<ProjectImage
 							src={examples}
 							alt="Qualitative MegaDepth comparisons"
 							loading="lazy"
@@ -404,13 +367,7 @@ const matchingRows = [
 				</figure>
 				<figure>
 					<div class="figure-media square-media">
-						{
-							corners.map((p) => (
-								<span class={`figure-cross figure-cross--${p}`} aria-hidden="true">
-									+
-								</span>
-							))
-						}<Image
+						<ProjectImage
 							src={radarLoftr}
 							alt="LoFTR resolution-aware gains"
 							loading="lazy"
@@ -422,13 +379,7 @@ const matchingRows = [
 				</figure>
 				<figure>
 					<div class="figure-media square-media">
-						{
-							corners.map((p) => (
-								<span class={`figure-cross figure-cross--${p}`} aria-hidden="true">
-									+
-								</span>
-							))
-						}<Image
+						<ProjectImage
 							src={radarSs}
 							alt="SuperPoint SuperGlue resolution-aware gains"
 							loading="lazy"
@@ -441,13 +392,7 @@ const matchingRows = [
 				</figure>
 				<figure class="wide">
 					<div class="figure-media">
-						{
-							corners.map((p) => (
-								<span class={`figure-cross figure-cross--${p}`} aria-hidden="true">
-									+
-								</span>
-							))
-						}<Image src={rotation} alt="Rotation robustness" loading="lazy" width={1800} />
+						<ProjectImage src={rotation} alt="Rotation robustness" loading="lazy" width={1800} />
 					</div><figcaption>
 						<strong>Fig. 9.</strong> Correct-match ratio under 0°–50° in-plane rotation. Region constraints
 						improve DISK, R2D2, D2-Net, and SuperPoint without explicit orientation modeling.
@@ -455,18 +400,12 @@ const matchingRows = [
 				</figure>
 				<figure class="wide">
 					<div class="figure-media domain-pair">
-						{
-							corners.map((p) => (
-								<span class={`figure-cross figure-cross--${p}`} aria-hidden="true">
-									+
-								</span>
-							))
-						}<Image src={scannet} alt="ScanNet generalization" loading="lazy" width={1400} /><Image
-							src={gl3d}
-							alt="GL3D generalization"
+						<ProjectImage
+							src={scannet}
+							alt="ScanNet generalization"
 							loading="lazy"
 							width={1400}
-						/>
+						/><ProjectImage src={gl3d} alt="GL3D generalization" loading="lazy" width={1400} />
 					</div><figcaption>
 						<strong>Fig. 10.</strong> Generalization to ScanNet indoor scenes (top) and GL3D outdoor/aerial
 						scenes (bottom). Blue boxes are accurate regions; red boxes mark failure cases under extreme

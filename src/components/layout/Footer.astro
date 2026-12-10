@@ -1,5 +1,5 @@
 ---
-import { menuLinks } from "@/site-config";
+import { menuLinks, siteConfig } from "@/site-config";
 
 const year = new Date().getFullYear();
 ---
@@ -30,8 +30,11 @@ const year = new Date().getFullYear();
 
 	<div class="site-footer__group site-footer__colophon">
 		<span class="site-footer__label">Colophon</span>
-		<p>Vision · Geometry · Intelligence</p>
 		<p>Singapore / UTC+8</p>
-		<p>&copy; {year} Xu Pan</p>
+		<p>Built with Astro</p>
+		<a href="https://github.com/TwSphinx54/TwSphinx54.github.io" target="_blank" rel="noreferrer">
+			Site source
+		</a>
+		<p>&copy; {year} {siteConfig.author}</p>
 	</div>
 </footer>

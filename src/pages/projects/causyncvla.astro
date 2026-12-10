@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import ProjectImage from "@/components/projects/ProjectImage.astro";
 import ProjectHero, { type ProjectLink } from "@/components/ProjectHero.astro";
 import ProjectLayout from "@/layouts/Project.astro";
 import teaserImage from "@/assets/projects/causyncvla/teaser.png";
@@ -43,8 +43,8 @@ const links: ProjectLink[] = [
 		icon: "simple-icons:huggingface",
 	},
 	{ label: "arXiv", href: "https://arxiv.org/abs/2611.25667", icon: "lucide:external-link" },
+	{ label: "Cite", href: "#citation-heading", icon: "lucide:quote" },
 ];
-const corners = ["tl", "tr", "bl", "br"];
 const equations = {
 	control: String.raw`$$A_t=\mathcal R_\psi\!\left(\mathcal Q_t,W_\theta(z_a,\mathcal H_{a:t})\right),\qquad \hat z_t=z_a+\mathbb I[k>0]\,\delta z_t.$$`,
 	warm: String.raw`$$\begin{aligned}x_\rho&=(1-\rho)\mathcal Q_t+\rho\epsilon,\quad \epsilon\sim\mathcal N(0,I),\\ A_t&=x_\rho-\rho\,v_\psi(x_\rho,\rho\mid\hat z_t).\end{aligned}$$`,
@@ -56,6 +56,10 @@ const physicalPhases = [
 	{ label: "Grasp 2", baseline: baseline3, ours: ours3 },
 	{ label: "Place 2", baseline: baseline4, ours: ours4 },
 ];
+const physicalRuns = [
+	{ label: "$\\pi_{0.5}$", description: "Synchronous baseline", key: "baseline" },
+	{ label: "CauSyncVLA", description: "CauSyncVLA", key: "ours" },
+] as const;
 const rows = [
 	{
 		name: "$\\pi_{0.5}$",
@@ -229,14 +233,7 @@ const bibtex = `@unpublished{pan2026causyncvla,
 			</p>
 			<figure class="wide-figure">
 				<div class="figure-media">
-					{
-						corners.map((corner) => (
-							<span class={`figure-cross figure-cross--${corner}`} aria-hidden="true">
-								+
-							</span>
-						))
-					}
-					<Image
+					<ProjectImage
 						src={teaserImage}
 						alt="Synchronous and naive asynchronous control compared with CauSyncVLA's coupled perceptual-memory prediction and action correction"
 						loading="eager"
@@ -278,14 +275,7 @@ const bibtex = `@unpublished{pan2026causyncvla,
 			</p>
 			<figure class="wide-figure">
 				<div class="figure-media">
-					{
-						corners.map((corner) => (
-							<span class={`figure-cross figure-cross--${corner}`} aria-hidden="true">
-								+
-							</span>
-						))
-					}
-					<Image
+					<ProjectImage
 						src={methodImage}
 						alt="CauSyncVLA architecture showing the causal latent world model, action-sensitive distillation, and predictive flow warm-starting"
 						loading="lazy"
@@ -497,13 +487,7 @@ const bibtex = `@unpublished{pan2026causyncvla,
 			</p>
 			<figure class="result-figure">
 				<div class="figure-media">
-					{
-						corners.map((corner) => (
-							<span class={`figure-cross figure-cross--${corner}`} aria-hidden="true">
-								+
-							</span>
-						))
-					}<CapacityChart />
+					<CapacityChart />
 				</div>
 				<figcaption>
 					<strong>Fig. 3.</strong> Batch-one model replanning capacity normalized to ten-step synchronous
@@ -564,13 +548,7 @@ const bibtex = `@unpublished{pan2026causyncvla,
 			</p>
 			<figure class="result-figure">
 				<div class="figure-media">
-					{
-						corners.map((corner) => (
-							<span class={`figure-cross figure-cross--${corner}`} aria-hidden="true">
-								+
-							</span>
-						))
-					}<AnchorAgeChart />
+					<AnchorAgeChart />
 				</div>
 				<figcaption>
 					<strong>Fig. 4.</strong> Action error relative to fresh-anchor outputs across 320 held-out windows;
@@ -623,13 +601,7 @@ const bibtex = `@unpublished{pan2026causyncvla,
 			</p>
 			<figure class="result-figure">
 				<div class="figure-media">
-					{
-						corners.map((corner) => (
-							<span class={`figure-cross figure-cross--${corner}`} aria-hidden="true">
-								+
-							</span>
-						))
-					}<FlowChart />
+					<FlowChart />
 				</div>
 				<figcaption>
 					<strong>Fig. 5.</strong> Frozen-expert flow paths projected into a shared PCA basis for eight
@@ -647,13 +619,7 @@ const bibtex = `@unpublished{pan2026causyncvla,
 			</p>
 			<figure class="result-figure">
 				<div class="figure-media">
-					{
-						corners.map((corner) => (
-							<span class={`figure-cross figure-cross--${corner}`} aria-hidden="true">
-								+
-							</span>
-						))
-					}<PlusEffectChart />
+					<PlusEffectChart />
 				</div>
 				<figcaption>
 					<strong>Fig. 6.</strong> PFWS success differences versus cold starts, in percentage points,
@@ -791,49 +757,26 @@ const bibtex = `@unpublished{pan2026causyncvla,
 					trials. Active rates exclude synchronization waits.
 				</figcaption>
 			</figure>
-			<figure class="result-figure physical-figure">
-				<div class="figure-media">
+			<figure id="fr3-cup-stacking" class="result-figure physical-figure">
+				<div class="physical-rows">
 					{
-						corners.map((corner) => (
-							<span class={`figure-cross figure-cross--${corner}`} aria-hidden="true">
-								+
-							</span>
+						physicalRuns.map((run) => (
+							<div class="physical-run">
+								<div class="physical-label">{run.label}</div>
+								<div class="phase-grid">
+									{physicalPhases.map((phase) => (
+										<div class="physical-phase">
+											<ProjectImage
+												src={phase[run.key]}
+												alt={`${run.description} cup stacking: ${phase.label}`}
+											/>
+											<span class="phase-label">{phase.label}</span>
+										</div>
+									))}
+								</div>
+							</div>
 						))
 					}
-					<div class="physical-rows">
-						<div class="physical-label">{"$\\pi_{0.5}$"}</div><div class="phase-grid">
-							{
-								physicalPhases.map((phase) => (
-									<div>
-										<>
-											<Image
-												src={phase.baseline}
-												alt={`Synchronous baseline cup stacking: ${phase.label}`}
-												loading="lazy"
-											/>
-											<span>{phase.label}</span>
-										</>
-									</div>
-								))
-							}
-						</div>
-						<div class="physical-label">CauSyncVLA</div><div class="phase-grid">
-							{
-								physicalPhases.map((phase) => (
-									<div>
-										<>
-											<Image
-												src={phase.ours}
-												alt={`CauSyncVLA cup stacking: ${phase.label}`}
-												loading="lazy"
-											/>
-											<span>{phase.label}</span>
-										</>
-									</div>
-								))
-							}
-						</div>
-					</div>
 				</div>
 				<figcaption>
 					<strong>Fig. 7.</strong> Stage-aligned cup stacking on Franka FR3: synchronous {
@@ -966,35 +909,34 @@ const bibtex = `@unpublished{pan2026causyncvla,
 		margin-top: 10px;
 	}
 	.physical-rows {
-		padding: 16px 0;
-		background: transparent;
-		color: var(--ink);
+		display: grid;
+		gap: 18px;
+	}
+	.physical-run {
+		display: grid;
+		gap: 8px;
 	}
 	.physical-label {
-		margin: 8px 0;
-		font: 500 12px var(--font-sans);
+		font: 500 12px / 1.4 var(--font-sans);
 	}
 	.phase-grid {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 6px;
+		gap: 10px 6px;
 	}
-	.phase-grid img {
-		width: 100%;
-		height: auto;
+	.physical-phase {
+		display: grid;
+		align-content: start;
+		gap: 5px;
 	}
-	.phase-grid span {
-		display: block;
+	.phase-label {
+		color: var(--muted);
 		text-align: center;
-		font: 10px var(--font-sans);
-		margin: 5px 0 9px;
+		font: 10px / 1.35 var(--font-mono);
 	}
 	@media (max-width: 560px) {
 		.phase-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-		.physical-rows {
-			padding: 8px 0;
 		}
 	}
 	.video-figure {

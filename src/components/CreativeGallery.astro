@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import { Icon } from "astro-icon/components";
 
 export interface CreativeWork {
 	title: string;
@@ -8,6 +9,10 @@ export interface CreativeWork {
 	alt?: string;
 	href?: string;
 	type: "Video" | "Poster" | "Photograph";
+	bilibiliTitle?: string;
+	tags?: string[];
+	exif?: string;
+	mapCoordinates?: string;
 }
 
 interface Props {
@@ -17,47 +22,160 @@ interface Props {
 
 const { works, eagerIndexes = [] } = Astro.props;
 const eagerSet = new Set(eagerIndexes);
-const corners = ["tl", "tr", "bl", "br"];
 ---
 
-<div class="creative-collage">
-	{
-		works.map((work, index) => (
-			<figure class="creative-work">
-				<a
-					class="creative-work__image"
-					href={work.href ?? work.image.src}
-					target="_blank"
-					rel="noreferrer"
-					aria-label={
-						work.href ? `Watch ${work.title} on Bilibili` : `View ${work.title} at full size`
-					}
-				>
-					{corners.map((corner) => (
-						<span class={`figure-cross figure-cross--${corner}`} aria-hidden="true">
-							+
-						</span>
-					))}
-					<Image
-						src={work.image}
-						alt={work.alt ?? work.title}
-						widths={[320, 480, 640, 960]}
-						sizes="(max-width: 480px) calc(100vw - 36px), (max-width: 1024px) calc((100vw - 60px) / 2), 33vw"
-						format="webp"
-						quality={85}
-						loading={eagerSet.has(index) ? "eager" : "lazy"}
-						decoding="async"
-					/>
-				</a>
-				<figcaption>
-					<span>{String(index + 1).padStart(2, "0")}</span>
-					<strong>{work.title}</strong>
-					<span>
-						{work.type}
-						{work.href ? " ↗" : ""}
-					</span>
-				</figcaption>
-			</figure>
-		))
-	}
+<div class="creative-gallery">
+	<div class="creative-gallery__veil" aria-hidden="true"></div>
+	<div class="creative-gallery__focus" aria-hidden="true" inert></div>
+	<div class="creative-masonry">
+		{
+			works.map((work, index) => (
+				<figure class="creative-work">
+					<a
+						class="media-link creative-work__image"
+						href={work.href ?? work.image.src}
+						target="_blank"
+						rel="noreferrer"
+						data-figure-preview={work.href ? undefined : work.title}
+						aria-label={
+							work.href ? `Watch ${work.title} on Bilibili` : `View ${work.title} at full size`
+						}
+					>
+						<Image
+							src={work.image}
+							alt={work.alt ?? work.title}
+							widths={[320, 480, 640, 960]}
+							sizes="(max-width: 480px) calc(100vw - 36px), (max-width: 1024px) calc((100vw - 60px) / 2), (max-width: 1440px) 22vw, 304px"
+							format="webp"
+							quality={85}
+							loading={eagerSet.has(index) ? "eager" : "lazy"}
+							decoding="async"
+						/>
+						<Icon
+							name={work.href ? "lucide:arrow-up-right" : "lucide:maximize-2"}
+							class="media-link__icon"
+							aria-hidden="true"
+						/>
+					</a>
+					<figcaption>
+						<div class="creative-work__summary">
+							<strong>{work.title}</strong>
+							{work.type === "Poster" && <span>{work.type}</span>}
+						</div>
+						<div class="creative-work__detail">
+							<div class="creative-work__metadata">
+								{work.type === "Video" ? (
+									<p>{work.bilibiliTitle ?? work.title}</p>
+								) : (
+									<>
+										<p>{[work.type, ...(work.tags ?? [])].join(" · ")}</p>
+										{work.exif && <p>{work.exif}</p>}
+										{work.mapCoordinates && (
+											<p class="creative-work__coordinates">{work.mapCoordinates}</p>
+										)}
+									</>
+								)}
+							</div>
+						</div>
+					</figcaption>
+				</figure>
+			))
+		}
+	</div>
 </div>
+
+<script>
+	const hoverLayout = matchMedia("(min-width: 481px) and (hover: hover) and (pointer: fine)");
+	const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+	document.querySelectorAll<HTMLElement>(".creative-gallery").forEach((gallery) => {
+		const masonry = gallery.querySelector<HTMLElement>(".creative-masonry")!;
+		const works = Array.from(masonry.querySelectorAll<HTMLElement>(".creative-work"));
+		const masonryStyle = getComputedStyle(masonry);
+		const rowHeight = parseFloat(masonryStyle.getPropertyValue("--creative-row-height"));
+		const rowGap = parseFloat(masonryStyle.getPropertyValue("--creative-row-gap"));
+		const focusLayer = gallery.querySelector<HTMLElement>(".creative-gallery__focus")!;
+		const copies = new Map<HTMLElement, HTMLElement>();
+		let activeWork: HTMLElement | null = null;
+
+		function placeCopy(work: HTMLElement, copy: HTMLElement) {
+			const galleryBounds = gallery.getBoundingClientRect();
+			const bounds = work.getBoundingClientRect();
+			copy.style.left = `${bounds.left - galleryBounds.left}px`;
+			copy.style.top = `${bounds.top - galleryBounds.top}px`;
+			copy.style.width = `${bounds.width}px`;
+			copy.toggleAttribute("data-detail-left", work.hasAttribute("data-detail-left"));
+		}
+
+		function createCopy(work: HTMLElement) {
+			// Keep the original card in the backdrop while its sharp copy fades above it.
+			const copy = work.cloneNode(true) as HTMLElement;
+			const source = work.querySelector("img")!;
+			const image = copy.querySelector("img")!;
+			image.removeAttribute("srcset");
+			image.removeAttribute("sizes");
+			image.loading = "eager";
+			image.src = source.currentSrc || source.src;
+			placeCopy(work, copy);
+			focusLayer.append(copy);
+			copies.set(work, copy);
+			return copy;
+		}
+
+		function fade(work: HTMLElement, copy: HTMLElement, opacity: number) {
+			const from = Number(getComputedStyle(copy).opacity);
+			copy.getAnimations().forEach((animation) => animation.cancel());
+			copy.style.opacity = String(opacity);
+			const remove = () => {
+				if (copy.style.opacity !== "0") return;
+				copy.remove();
+				copies.delete(work);
+			};
+			if (reducedMotion.matches || from === opacity) {
+				remove();
+				return;
+			}
+			copy.animate([{ opacity: from }, { opacity }], {
+				duration: 160,
+				easing: "ease-out",
+			}).onfinish = remove;
+		}
+
+		function setFocus(work: HTMLElement | null) {
+			if (work === activeWork) return;
+			if (activeWork) fade(activeWork, copies.get(activeWork)!, 0);
+			activeWork = work;
+			if (work) fade(work, copies.get(work) ?? createCopy(work), 1);
+			gallery.toggleAttribute("data-focusing", Boolean(work));
+		}
+
+		gallery.addEventListener("pointerover", (event) => {
+			if (!hoverLayout.matches || event.pointerType === "touch") return;
+			const work =
+				event.target instanceof Element && event.target.closest<HTMLElement>(".creative-work");
+			if (work) setFocus(work);
+		});
+
+		gallery.addEventListener("pointerleave", () => setFocus(null));
+		hoverLayout.addEventListener("change", () => setFocus(null));
+
+		const resize = new ResizeObserver((entries) => {
+			// Let each card occupy only the rows its own height needs.
+			for (const { target, contentRect } of entries) {
+				const work = target as HTMLElement;
+				const rows = Math.ceil((contentRect.height + rowGap) / rowHeight);
+				work.style.setProperty("--creative-row-span", String(rows));
+			}
+			masonry.toggleAttribute("data-packed", true);
+
+			const rightEdge = masonry.getBoundingClientRect().right;
+			const detailSides = works.map((work) => {
+				const bounds = work.getBoundingClientRect();
+				return bounds.right + bounds.width > rightEdge + 1;
+			});
+			works.forEach((work, index) => work.toggleAttribute("data-detail-left", detailSides[index]));
+			copies.forEach((copy, work) => placeCopy(work, copy));
+		});
+		works.forEach((work) => resize.observe(work));
+	});
+</script>

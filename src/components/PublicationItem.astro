@@ -19,6 +19,7 @@ const {
 	venueRank,
 	venueLogo,
 	semantic_scholar_id,
+	citation,
 } = pub;
 
 const slug = title
@@ -88,7 +89,17 @@ const parseAuthorName = (authorName: string) => {
 
 				{venueRank && <span class="pub-badge">{venueRank}</span>}
 
-				{semantic_scholar_id && <span data-semantic-scholar-id={semantic_scholar_id} />}
+				{
+					(semantic_scholar_id || citation) && (
+						<span data-semantic-scholar-id={semantic_scholar_id}>
+							{citation && (
+								<a class="pub-badge" href={citation}>
+									Cite
+								</a>
+							)}
+						</span>
+					)
+				}
 			</div>
 			<div class="mt-3 flex flex-wrap gap-2" aria-label="Publication actions">
 				{

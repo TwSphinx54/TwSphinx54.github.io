@@ -25,7 +25,6 @@ The validation command runs Biome linting, Astro type checks, and a production b
 Asset maintenance commands:
 
 ```bash
-pnpm normalize-icons
 pnpm social-cards
 ```
 
@@ -84,7 +83,6 @@ Research project pages and their homepage cards follow [`PROJECT_PAGE_GUIDE.md`]
   - `organizations/` — organization logos referenced by content keys
   - `projects/` — project figures plus shared card artwork
   - `social/` — source artwork for generated social cards
-  - `tools/` — tool icons rendered through Astro Image
 - `public/` — files that require stable, unchanged URLs
   - root files — `CNAME`, `robots.txt`, favicon, resumes, and the default generated social card
   - `projects/<slug>/` — videos or downloads served without processing

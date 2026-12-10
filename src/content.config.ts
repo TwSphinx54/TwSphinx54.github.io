@@ -27,6 +27,7 @@ const PublicationEditable = z.object({
 	abstract: z.string().optional(),
 	selected: z.boolean().optional().default(false),
 	semantic_scholar_id: z.string().optional(),
+	citation: z.string().optional(),
 });
 
 const NewsItem = z.object({
@@ -68,6 +69,7 @@ const Acknowledgements = z.object({
 const AcademicService = z.object({
 	role: z.string(),
 	venue: z.string(),
+	shortName: z.string().optional(),
 	venueLink: z.string().optional(),
 	year: z.string(),
 });

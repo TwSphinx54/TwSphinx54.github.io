@@ -260,8 +260,10 @@ const fmt = (value: number) => value.toFixed(5);
 	}
 	.age-chart__details th,
 	.age-chart__details td {
-		border-bottom: 1px solid var(--line);
 		padding: 6px 3px;
+	}
+	.age-chart__details :is(thead tr, tbody tr:not(:last-child)) > :is(th, td) {
+		border-bottom: 1px solid var(--line);
 	}
 	.age-chart__details th:first-child {
 		text-align: left;

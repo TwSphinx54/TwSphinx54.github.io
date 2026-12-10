@@ -19,7 +19,6 @@
 		"dev": "astro dev",
 		"build": "astro build",
 		"social-cards": "node scripts/generate-social-cards.mjs",
-		"normalize-icons": "node scripts/normalize-tool-icons.mjs",
 		"preview": "astro preview",
 		"lint": "biome check . && prettier --check \"src/**/*.astro\" \"README.md\"",
 		"format": "biome check --write . && prettier --write \"src/**/*.astro\" \"README.md\"",

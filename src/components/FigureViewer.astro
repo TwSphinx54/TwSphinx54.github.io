@@ -1,0 +1,150 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<dialog id="figure-viewer" class="figure-viewer" aria-label="Figure preview">
+	<div class="figure-viewer__controls">
+		<a
+			target="_blank"
+			rel="noreferrer"
+			aria-label="Open original image"
+			title="Open original image"
+		>
+			<Icon name="lucide:arrow-up-right" aria-hidden="true" />
+		</a>
+		<form method="dialog">
+			<button
+				type="submit"
+				autofocus
+				aria-label="Close figure preview"
+				title="Close figure preview"
+			>
+				<Icon name="lucide:x" aria-hidden="true" />
+			</button>
+		</form>
+	</div>
+	<img class="figure-viewer__image" alt="" />
+	<p class="figure-viewer__caption" aria-hidden="true"></p>
+</dialog>
+
+<script>
+	const viewer = document.querySelector<HTMLDialogElement>("#figure-viewer")!;
+	const preview = viewer.querySelector("img")!;
+	const original = viewer.querySelector("a")!;
+	const caption = viewer.querySelector("p")!;
+	let activeLink: HTMLAnchorElement | undefined;
+	let pendingOriginal: HTMLImageElement | undefined;
+
+	document.querySelector("main")?.addEventListener("click", (event) => {
+		if (event.button !== 0 || event.defaultPrevented || !(event.target instanceof Element)) return;
+		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+		const link = event.target.closest<HTMLAnchorElement>("a[data-figure-preview]");
+		const image = link?.querySelector("img");
+		if (!link || !image || typeof viewer.showModal !== "function") return;
+
+		event.preventDefault();
+		activeLink = link;
+		original.href = link.href;
+		const width = image.naturalWidth || Number(image.getAttribute("width")) || 1;
+		const height = image.naturalHeight || Number(image.getAttribute("height")) || 1;
+		viewer.style.setProperty("--viewer-image-ratio", String(width / height));
+		preview.src = image.currentSrc || link.href;
+		preview.alt = image.alt;
+		caption.textContent = link.dataset.figurePreview || image.alt;
+		viewer.showModal();
+
+		if (preview.src !== link.href) {
+			const fullImage = new Image();
+			pendingOriginal = fullImage;
+			fullImage.src = link.href;
+			void fullImage.decode().then(
+				() => {
+					if (viewer.open && pendingOriginal === fullImage) preview.src = fullImage.src;
+				},
+				() => {},
+			);
+		}
+	});
+
+	viewer.addEventListener("click", (event) => {
+		if (event.target === viewer) viewer.close();
+	});
+
+	viewer.addEventListener("close", () => {
+		pendingOriginal = undefined;
+		preview.removeAttribute("src");
+		activeLink?.focus({ preventScroll: true });
+	});
+</script>
+
+<style>
+	:global(html:has(.figure-viewer[open])) {
+		overflow: hidden;
+	}
+	.figure-viewer {
+		--viewer-inset: clamp(12px, 3vw, 44px);
+		--viewer-image-limit: calc(100dvh - 2 * var(--viewer-inset) - 85px);
+		position: fixed;
+		inset: 0;
+		width: clamp(7rem, calc(var(--viewer-image-limit) * var(--viewer-image-ratio, 1)), 100rem);
+		max-width: calc(100% - 2 * var(--viewer-inset));
+		max-height: calc(100% - 2 * var(--viewer-inset));
+		margin: auto;
+		padding: 0;
+		border: 1px solid var(--line-strong);
+		background: var(--paper);
+		color: var(--ink);
+	}
+	.figure-viewer[open],
+	.figure-viewer::backdrop {
+		animation: figure-viewer-appear 160ms ease-out;
+	}
+	.figure-viewer::backdrop {
+		background: color-mix(in srgb, var(--paper) 32%, transparent);
+		backdrop-filter: blur(7px);
+	}
+	@keyframes figure-viewer-appear {
+		from {
+			opacity: 0;
+		}
+	}
+	.figure-viewer__image {
+		display: block;
+		width: 100%;
+		height: auto;
+		max-height: var(--viewer-image-limit);
+		margin-inline: auto;
+		aspect-ratio: var(--viewer-image-ratio, 1);
+		object-fit: contain;
+	}
+	.figure-viewer__controls {
+		display: flex;
+		justify-content: flex-end;
+		gap: 4px;
+		padding: 4px;
+	}
+	.figure-viewer__controls :is(a, button) {
+		display: grid;
+		width: 34px;
+		height: 34px;
+		place-items: center;
+		color: var(--muted);
+		cursor: pointer;
+	}
+	.figure-viewer__controls :is(a, button):is(:hover, :focus-visible) {
+		color: var(--ink);
+		background: color-mix(in srgb, var(--ink) 6%, transparent);
+		outline-offset: -2px;
+	}
+	.figure-viewer__controls svg {
+		width: 16px;
+		height: 16px;
+		stroke-width: 1.5;
+	}
+	.figure-viewer__caption {
+		margin: 0;
+		padding: 8px 12px;
+		color: var(--muted);
+		font: 10px / 1.5 var(--font-mono);
+	}
+</style>

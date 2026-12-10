@@ -3,8 +3,10 @@ import BaseHead from "@/components/BaseHead.astro";
 import SkipLink from "@/components/SkipLink.astro";
 import ThemeProvider from "@/components/ThemeProvider.astro";
 import ThemeToggle from "@/components/ThemeToggle.astro";
+import FigureViewer from "@/components/FigureViewer.astro";
 import { projects } from "@/data/projects";
 import { siteConfig, type SiteMeta } from "@/site-config";
+import { Icon } from "astro-icon/components";
 
 interface Props {
 	meta: SiteMeta;
@@ -63,14 +65,22 @@ const {
 					{navItems.map((item) => <a href={item.href}>{item.label}</a>)}
 				</nav>
 				<div class="project-sidebar__actions">
-					<a class="project-sidebar__control" href="/">
-						<span aria-hidden="true">←</span>
+					<a
+						class="ui-control project-sidebar__control project-sidebar__home"
+						href="/"
+						aria-label="Home"
+					>
+						<Icon name="lucide:arrow-left" aria-hidden="true" />
 						<span>Home</span>
 					</a>
 					<details class="project-works">
-						<summary class="project-sidebar__control">
+						<summary class="ui-control project-sidebar__control">
 							<span>More Works</span>
-							<span class="project-sidebar__chevron" aria-hidden="true"></span>
+							<Icon
+								name="lucide:chevron-down"
+								class="project-sidebar__chevron"
+								aria-hidden="true"
+							/>
 						</summary>
 						<nav class="project-works__menu" aria-label="Project pages">
 							{
@@ -79,10 +89,8 @@ const {
 										href={project.href}
 										aria-current={Astro.url.pathname === project.href ? "page" : undefined}
 									>
-										<>
-											<strong>{project.name}</strong>
-											<span>{project.menuVenue ?? project.venue}</span>
-										</>
+										<strong>{project.name}</strong>
+										<span>{project.menuVenue ?? project.venue}</span>
 									</a>
 								))
 							}
@@ -93,6 +101,7 @@ const {
 			</header>
 			<main id="main" class="project-main"><slot /></main>
 		</div>
+		<FigureViewer />
 	</body>
 </html>
 
@@ -120,6 +129,49 @@ const {
 		const observer = new ResizeObserver(syncCaptionWidth);
 		observer.observe(table);
 		observer.observe(scroller);
+	});
+
+	document.querySelectorAll<HTMLTableElement>(".paper-table").forEach((table) => {
+		let pointerCell: HTMLTableCellElement | null = null;
+		let activeCell: HTMLTableCellElement | null = null;
+
+		function cellAt(target: EventTarget | null) {
+			const cell =
+				target instanceof Element ? target.closest<HTMLTableCellElement>("th, td") : null;
+			return cell?.closest("table") === table ? cell : null;
+		}
+
+		function highlight(cell: HTMLTableCellElement | null) {
+			if (cell === activeCell) return;
+
+			const previousColumn = activeCell?.cellIndex ?? -1;
+			const nextColumn = cell?.cellIndex ?? -1;
+			if (previousColumn !== nextColumn) {
+				for (const row of table.rows) {
+					row.cells[previousColumn]?.removeAttribute("data-table-column");
+					row.cells[nextColumn]?.setAttribute("data-table-column", "");
+				}
+			}
+
+			activeCell?.removeAttribute("data-table-active");
+			cell?.setAttribute("data-table-active", "");
+			activeCell = cell;
+		}
+
+		table.addEventListener("pointerover", (event) => {
+			if (event.pointerType === "touch") return;
+			pointerCell = cellAt(event.target);
+			highlight(pointerCell ?? cellAt(document.activeElement));
+		});
+		table.addEventListener("pointerleave", (event) => {
+			if (event.pointerType === "touch") return;
+			pointerCell = null;
+			highlight(cellAt(document.activeElement));
+		});
+		table.addEventListener("focusin", (event) => highlight(pointerCell ?? cellAt(event.target)));
+		table.addEventListener("focusout", (event) =>
+			highlight(pointerCell ?? cellAt(event.relatedTarget)),
+		);
 	});
 
 	const scrollTimers = new WeakMap<HTMLElement, number>();
@@ -180,49 +232,45 @@ const {
 		color: var(--signal);
 	}
 	.project-sidebar__actions {
+		position: relative;
 		display: flex;
 		height: 30px;
 		align-items: stretch;
 		gap: 7px;
 		margin-top: auto;
-		align-self: flex-end;
+		align-self: flex-start;
 	}
 	.project-sidebar__control {
-		display: flex;
 		height: 30px;
-		min-height: 30px;
-		align-items: center;
-		justify-content: center;
 		gap: 5px;
 		padding: 0 9px;
-		border: 1px solid var(--line-strong);
-		background: var(--paper);
-		font-family: var(--font-mono);
-		font-size: 9px;
-		cursor: pointer;
 		list-style: none;
+		white-space: nowrap;
 	}
 	.project-sidebar__control::-webkit-details-marker {
 		display: none;
 	}
-	.project-sidebar__control:hover,
-	.project-works[open] > summary {
-		background: var(--ink);
-		color: var(--paper);
+	.project-works[open] > .ui-control {
+		background: var(--ink) !important;
+		color: var(--paper) !important;
 	}
-	.project-sidebar__chevron {
-		width: 5px;
-		height: 5px;
-		border-right: 1px solid currentColor;
-		border-bottom: 1px solid currentColor;
-		transform: translateY(-1px) rotate(45deg);
+	.project-sidebar__control svg {
+		width: 12px;
+		height: 12px;
+		flex: none;
+		stroke-width: 1.5;
+	}
+	.project-sidebar .project-sidebar__chevron {
+		transform: rotate(180deg);
 	}
 	.project-works[open] .project-sidebar__chevron {
-		transform: translateY(1px) rotate(225deg);
+		transform: none;
 	}
 	.project-works {
-		position: relative;
 		height: 30px;
+	}
+	.project-sidebar:has(.project-works[open]) {
+		z-index: 2;
 	}
 	.project-sidebar__theme {
 		display: flex;
@@ -236,28 +284,33 @@ const {
 	}
 	.project-works__menu {
 		position: absolute;
-		right: 0;
+		left: 0;
 		bottom: calc(100% + 8px);
 		z-index: 20;
 		display: grid;
-		width: 176px;
+		width: min(224px, calc(100vw - 54px));
 		border: 1px solid var(--line-strong);
 		background: var(--paper);
 		box-shadow: 0 12px 32px color-mix(in srgb, var(--ink) 12%, transparent);
 	}
 	.project-works__menu a {
 		display: grid;
-		gap: 2px;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: baseline;
+		gap: 8px;
 		padding: 10px 12px;
 		font-family: var(--font-sans);
 		font-size: 11px;
+		white-space: nowrap;
 	}
 	.project-works__menu a + a {
 		border-top: 1px solid var(--line);
 	}
-	.project-works__menu a:hover {
-		background: var(--ink);
-		color: var(--paper);
+	.project-works__menu a:is(:hover, :focus-visible, [aria-current="page"]) {
+		background: color-mix(in srgb, var(--ink) 5%, var(--paper));
+	}
+	.project-works__menu a[aria-current="page"] strong {
+		color: var(--signal);
 	}
 	.project-works__menu strong {
 		font-weight: 400;
@@ -312,6 +365,16 @@ const {
 	}
 	.project-document .figure-media {
 		position: relative;
+	}
+	.project-document .figure-viewer__image {
+		background: white;
+	}
+	.project-image {
+		width: 100%;
+		cursor: zoom-in;
+	}
+	.project-image:only-child {
+		height: 100%;
 	}
 	.project-document figure img,
 	.project-document figure video {
@@ -379,32 +442,32 @@ const {
 		text-align: left;
 	}
 	.paper-table th:first-child {
-		background: var(--paper);
+		background-color: var(--paper);
 		color: var(--ink);
 	}
 	.paper-table tbody tr + tr {
 		border-top: 1px solid var(--line);
 	}
-	.paper-table tbody :is(th, td):hover {
-		background: color-mix(in srgb, var(--ink) 7%, var(--paper));
+	.paper-table :is([data-table-column], tr:has(> [data-table-active]) > :is(th, td)) {
+		--table-cell-overlay: var(
+			--table-active-overlay,
+			color-mix(in srgb, var(--ink) 4%, transparent)
+		);
+		background-image: linear-gradient(var(--table-cell-overlay), var(--table-cell-overlay));
+	}
+	.paper-table [data-table-active] {
+		--table-active-overlay: color-mix(in srgb, var(--ink) 10%, transparent);
 		color: var(--ink);
 	}
 	.paper-table :is(.ours, .paper-table__ours) {
 		background: color-mix(in srgb, var(--signal) 6%, transparent);
 	}
 	.paper-table :is(.ours, .paper-table__ours) th:first-child {
-		background: color-mix(in srgb, var(--signal) 6%, var(--paper));
+		background-color: color-mix(in srgb, var(--signal) 6%, var(--paper));
 	}
-	.paper-table tbody tr:is(.ours, .paper-table__ours) > :is(th, td):hover,
-	.paper-table td:has(:is(strong, u)):hover {
-		background: color-mix(in srgb, var(--signal) 14%, var(--paper)) !important;
-	}
-	.paper-table thead th:hover,
-	.paper-table tbody :is(th, td):first-child:hover {
-		background: var(--paper) !important;
-	}
-	.paper-table tbody tr:is(.ours, .paper-table__ours) > :first-child:hover {
-		background: color-mix(in srgb, var(--signal) 6%, var(--paper)) !important;
+	.paper-table tr:is(.ours, .paper-table__ours) > [data-table-active],
+	.paper-table td[data-table-active]:has(:is(strong, u)) {
+		--table-active-overlay: color-mix(in srgb, var(--signal) 14%, transparent);
 	}
 	.citation {
 		position: relative;
@@ -536,7 +599,7 @@ const {
 		position: sticky;
 		left: 0;
 		z-index: 1;
-		background: var(--paper);
+		background-color: var(--paper);
 		background-clip: padding-box;
 	}
 	.project-frame .table-scroll table thead :is(th, td):first-child {
@@ -548,7 +611,18 @@ const {
 		tbody
 		tr:is(.ours, .paper-table__ours)
 		> :is(th, td):first-child {
-		background: color-mix(in srgb, var(--signal) 6%, var(--paper));
+		background-color: color-mix(in srgb, var(--signal) 6%, var(--paper));
+	}
+	@media (1024px < width <= 1200px) {
+		.project-sidebar {
+			padding-right: 4px;
+		}
+		.project-sidebar__actions {
+			gap: 4px;
+		}
+		.project-sidebar__control {
+			padding-inline: 5px;
+		}
 	}
 	@media (max-width: 1024px) {
 		.project-frame {
@@ -586,7 +660,15 @@ const {
 		}
 		.project-works__menu {
 			top: calc(100% + 8px);
+			right: 0;
 			bottom: auto;
+			left: auto;
+		}
+		.project-sidebar .project-sidebar__chevron {
+			transform: none;
+		}
+		.project-works[open] .project-sidebar__chevron {
+			transform: rotate(180deg);
 		}
 		.project-main {
 			padding: 54px 0 80px;
@@ -628,6 +710,25 @@ const {
 	@media (max-width: 560px) {
 		.citation pre {
 			padding: 54px 16px 18px;
+		}
+	}
+	@media (max-width: 360px) {
+		.project-sidebar {
+			column-gap: 8px;
+		}
+		.project-sidebar__actions {
+			gap: 4px;
+		}
+		.project-sidebar__control {
+			padding-inline: 6px;
+		}
+	}
+	@media (max-width: 345px) {
+		.project-sidebar__home {
+			width: 30px;
+		}
+		.project-sidebar__home span {
+			display: none;
 		}
 	}
 </style>

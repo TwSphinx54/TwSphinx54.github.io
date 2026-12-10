@@ -57,14 +57,19 @@ import { Icon } from "astro-icon/components";
 	const SEMANTIC_SCHOLAR_CACHE_TTL_MS = 60 * 60 * 1000;
 
 	function normalizeSemanticScholarId(raw: string | null | undefined): string {
-		return typeof raw === "string" ? raw.trim().toLowerCase() : "";
+		return typeof raw === "string"
+			? raw
+					.trim()
+					.toLowerCase()
+					.replace(/^arxiv:/, "ARXIV:")
+			: "";
 	}
 
 	function getSemanticScholarCacheKey(id: string): string {
 		return `${SEMANTIC_SCHOLAR_CACHE_PREFIX}${id}`;
 	}
 
-	function readSemanticScholarCache(id: string): number | null {
+	function readSemanticScholarCache(id: string): { paperId: string; citationCount: number } | null {
 		try {
 			const raw = localStorage.getItem(getSemanticScholarCacheKey(id));
 			if (!raw) return null;
@@ -77,18 +82,20 @@ import { Icon } from "astro-icon/components";
 				localStorage.removeItem(getSemanticScholarCacheKey(id));
 				return null;
 			}
-			return typeof parsed.citationCount === "number" ? parsed.citationCount : null;
+			return typeof parsed.paperId === "string" && typeof parsed.citationCount === "number"
+				? { paperId: parsed.paperId, citationCount: parsed.citationCount }
+				: null;
 		} catch {
 			return null;
 		}
 	}
 
-	function writeSemanticScholarCache(id: string, citationCount: number) {
+	function writeSemanticScholarCache(id: string, paperId: string, citationCount: number) {
 		try {
 			localStorage.setItem(
 				getSemanticScholarCacheKey(id),
 				JSON.stringify({
-					paperId: id,
+					paperId,
 					citationCount,
 					timestamp: Date.now(),
 				}),
@@ -139,10 +146,10 @@ import { Icon } from "astro-icon/components";
 
 		const uncachedIds = [];
 		for (const [id, group] of targetGroups.entries()) {
-			const cachedCitationCount = readSemanticScholarCache(id);
-			if (typeof cachedCitationCount === "number") {
+			const cached = readSemanticScholarCache(id);
+			if (cached) {
 				group.forEach((target: Element) =>
-					renderSemanticScholarBadge(target, id, cachedCitationCount),
+					renderSemanticScholarBadge(target, cached.paperId, cached.citationCount),
 				);
 			} else {
 				uncachedIds.push(id);
@@ -153,7 +160,7 @@ import { Icon } from "astro-icon/components";
 
 		try {
 			const response = await fetch(
-				"https://api.semanticscholar.org/graph/v1/paper/batch?fields=citationCount",
+				"https://api.semanticscholar.org/graph/v1/paper/batch?fields=citationCount,externalIds",
 				{
 					method: "POST",
 					headers: {
@@ -168,18 +175,23 @@ import { Icon } from "astro-icon/components";
 			if (!Array.isArray(papers)) return;
 
 			for (const paper of papers) {
-				const id = normalizeSemanticScholarId(paper?.paperId);
-				const citationCount = typeof paper?.citationCount === "number" ? paper.citationCount : null;
-				if (!id || citationCount === null) continue;
+				const paperId = normalizeSemanticScholarId(paper?.paperId);
+				if (!paperId || typeof paper.citationCount !== "number") continue;
 
-				writeSemanticScholarCache(id, citationCount);
-				const group = targetGroups.get(id);
-				if (group) {
-					group.forEach((target: Element) => renderSemanticScholarBadge(target, id, citationCount));
+				const ids = [paperId];
+				if (typeof paper.externalIds?.ArXiv === "string")
+					ids.push(`ARXIV:${paper.externalIds.ArXiv}`);
+				for (const id of ids) {
+					const group = targetGroups.get(id);
+					if (!group) continue;
+					writeSemanticScholarCache(id, paperId, paper.citationCount);
+					group.forEach((target) =>
+						renderSemanticScholarBadge(target, paperId, paper.citationCount),
+					);
 				}
 			}
 		} catch {
-			// Ignore fetch failures and leave placeholders empty.
+			// Keep fallback links available when the API is unreachable.
 		}
 	}
 
