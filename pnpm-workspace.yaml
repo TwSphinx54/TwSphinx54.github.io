@@ -1,6 +1,10 @@
 allowBuilds:
   esbuild: true
   sharp: true
+overrides:
+  # Remove when SVGO and css-select depend on the patched css-what range.
+  "svgo@4.1.0>css-what": "8.1.0"
+  "css-select@6.0.0>css-what": "8.1.0"
 minimumReleaseAgeExclude:
   - astro@7.2.4
   - "@iconify-json/lucide@1.2.124"

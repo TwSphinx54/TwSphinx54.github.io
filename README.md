@@ -36,7 +36,6 @@ Production deployment is handled exclusively by the GitHub Pages workflow after 
 
 - `astro` — static site framework, routing, content collections, and image optimization
 - `astro-icon` with the Lucide and Simple Icons datasets — build-time SVG icons used throughout the site
-- `astro-robots-txt` — generated crawler policy
 - `sharp` — Astro image processing and the social-card/tool-icon scripts
 - Tailwind CSS — utility generation alongside the custom global design system
 - Biome, Prettier, and TypeScript — linting, formatting, and type checking
@@ -87,7 +86,7 @@ Research project pages and their homepage cards follow [`PROJECT_PAGE_GUIDE.md`]
   - `social/` — source artwork for generated social cards
   - `tools/` — tool icons rendered through Astro Image
 - `public/` — files that require stable, unchanged URLs
-  - root files — `CNAME`, favicon, resumes, and the default generated social card
+  - root files — `CNAME`, `robots.txt`, favicon, resumes, and the default generated social card
   - `projects/<slug>/` — videos or downloads served without processing
   - `social/projects/` — generated project social cards
 

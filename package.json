@@ -29,7 +29,6 @@
 	"dependencies": {
 		"astro": "^7.4.14",
 		"astro-icon": "^1.2.0",
-		"astro-robots-txt": "^1.0.0",
 		"sharp": "^0.35.6"
 	},
 	"devDependencies": {
