@@ -176,6 +176,12 @@ publicationsEditable:
       Extensive experiments demonstrate that the proposed method consistently outperforms existing approaches across multiple matching paradigms, particularly under large-scale variations and partial overlap scenarios. Cross-dataset evaluations further validate its strong generalization ability. Overall, by introducing explicit co-visibility priors, this work reformulates conventional point-wise matching into a unified region-constrained and semantics-consistent framework, providing a systematic solution for robust cross-view correspondence estimation in challenging large-scale disparity settings, with significant implications for high-precision 3D reconstruction and spatial intelligence applications.
 
 newsItems:
+  - date: "Nov 2026"
+    html: |
+      We released <strong>CauSyncVLA</strong>, our new work on causal latent world modeling for asynchronous robot control.
+      <a class="cactus-link" href="/projects/causyncvla/">[Project]</a>
+      <a class="cactus-link" href="https://github.com/TwSphinx54/CauSyncVLA" target="_blank" rel="noopener">[GitHub]</a>
+      <a class="cactus-link" href="https://arxiv.org/abs/2611.25667" target="_blank" rel="noopener">[arXiv]</a>
   - date: "Aug 2026"
     html: |
       Joined the <strong>PINE Lab</strong> at <strong>NTU</strong> as a Research Associate, supervised by
@@ -420,9 +426,15 @@ homeIntroHtml: |
     I develop <em class="highlight">scalable learning frameworks</em> that enable <em class="highlight">general-purpose embodied agents</em> to adapt across diverse environments, tasks, and embodiments.
   </p>
 
-# Leave this empty (`callout:`) or remove it to hide the callout.
-callout: |
-  I am actively seeking Ph.D. opportunities, as well as industry internships and full-time roles. <a class="cactus-link" href="/contact/">Connect with me</a>.
+callouts:
+  - label: "Research collaboration"
+    html: |
+      I’m looking for collaborators to explore world modeling, reinforcement learning (RL), and related topics in embodied AI, either in Singapore or remotely.
+      Master’s and undergraduate students are welcome to reach out.
+      Please <a class="cactus-link" href="mailto:xu.pan@ntu.edu.sg">email me</a> w/ your CV and a brief note about what you’d like to explore.
+  - label: "Current status"
+    html: |
+      I am actively seeking Ph.D. opportunities, as well as industry internships and full-time roles. <a class="cactus-link" href="/contact/">Connect with me</a>.
 
 personalPhilosophyHtml: |
   <p>

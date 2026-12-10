@@ -45,10 +45,8 @@ const meta = {
 			<span>Lead Publications</span>
 			<span class="section-count">{firstAuthorPublications.length}</span>
 		</h2>
-		<div class="-mx-3 sm:-mx-4 md:-mx-6">
-			<div class="px-3 sm:px-4 md:px-6">
-				{firstAuthorPublications.map((pub) => <PublicationItem pub={pub} />)}
-			</div>
+		<div>
+			{firstAuthorPublications.map((pub) => <PublicationItem pub={pub} />)}
 		</div>
 	</section>
 
@@ -57,10 +55,8 @@ const meta = {
 			<span>Collaborative Publications</span>
 			<span class="section-count">{collaborativePublications.length}</span>
 		</h2>
-		<div class="-mx-3 sm:-mx-4 md:-mx-6">
-			<div class="px-3 sm:px-4 md:px-6">
-				{collaborativePublications.map((pub) => <PublicationItem pub={pub} />)}
-			</div>
+		<div>
+			{collaborativePublications.map((pub) => <PublicationItem pub={pub} />)}
 		</div>
 	</section>
 </PageLayout>

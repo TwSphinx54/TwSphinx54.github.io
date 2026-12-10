@@ -17,7 +17,7 @@ const publicationsEditable = homeEntry.data.publicationsEditable;
 const newsItems = homeEntry.data.newsItems;
 const experienceMeta = homeEntry.data.experienceMeta;
 const homeIntroHtml = homeEntry.data.homeIntroHtml ?? "";
-const callout = homeEntry.data.callout ?? "";
+const callouts = (homeEntry.data.callouts ?? []).filter(({ html }) => html);
 const acknowledgements = homeEntry.data.acknowledgements;
 const personalPhilosophyHtml = homeEntry.data.personalPhilosophyHtml ?? "";
 const academicServices = homeEntry.data.academicServices;
@@ -127,11 +127,11 @@ const newsRest = newsItems.slice(NEWS_PREVIEW_COUNT);
 	</section>
 
 	{
-		callout.trim() ? (
-			<aside class="home-callout" aria-label="Current status">
-				<div class="home-callout__content" set:html={callout} />
+		callouts.map(({ label, html }) => (
+			<aside class="home-callout" aria-label={label}>
+				<div class="home-callout__content" set:html={html} />
 			</aside>
-		) : null
+		))
 	}
 
 	<section id="news" class="mt-8 rounded-2xl pr-6 pb-6" aria-label="News">
@@ -302,10 +302,8 @@ const newsRest = newsItems.slice(NEWS_PREVIEW_COUNT);
 				/>
 			</a>
 		</div>
-		<div class="-mx-3 sm:-mx-4 md:-mx-6">
-			<dl class="px-3 sm:px-4 md:px-6">
-				{cactusTech.map((pub) => <PublicationItem pub={pub} />)}
-			</dl>
+		<div>
+			{cactusTech.map((pub) => <PublicationItem pub={pub} />)}
 		</div>
 	</section>
 	<section id="honors" class="mt-8 pr-6 pb-6" aria-label="Honors and Awards">

@@ -56,16 +56,18 @@ upstream-compatible fix has been verified.
 
 ## Content
 
-Most homepage content is maintained in [`src/content/home/index.yaml`](src/content/home/index.yaml), including publications, news, selected builds, experience metadata, honors, service, acknowledgements, the introduction, philosophy, and the optional homepage callout.
+Most homepage content is maintained in [`src/content/home/index.yaml`](src/content/home/index.yaml), including publications, news, selected builds, experience metadata, honors, service, acknowledgements, the introduction, philosophy, and the homepage callouts.
 
-The callout is shown only when it contains text:
+Each entry in `callouts` uses the same template. The `label` provides an accessible name, and `html` contains the displayed text.
 
 ```yaml
-callout: |
-  I am actively seeking Ph.D. opportunities. <a href="/contact/">Connect with me</a>.
+callouts:
+  - label: "Current status"
+    html: |
+      I am actively seeking Ph.D. opportunities. <a class="cactus-link" href="/contact/">Connect with me</a>.
 ```
 
-Set `callout:` to an empty value, or remove the field, to hide it.
+Remove an entry to hide it, or set `callouts: []` to hide all callouts.
 
 Research project pages and their homepage cards follow [`PROJECT_PAGE_GUIDE.md`](PROJECT_PAGE_GUIDE.md). Add research-project metadata once in `src/data/projects.ts` and use the `<slug>-card.*` naming convention; the homepage carousel, Projects page, and More Works menu update from that shared registry.
 

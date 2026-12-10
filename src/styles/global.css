@@ -15,6 +15,7 @@
 	--font-sans: "Helvetica Neue", "Nimbus Sans L", Arial, sans-serif;
 	--font-serif: "Libre Baskerville", Georgia, serif;
 	--font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+	--site-max-width: 1440px;
 	--outer-rail: clamp(18px, 5vw, 72px);
 	--sidebar-width: clamp(10rem, 18vw, 16rem);
 	--content-gutter: clamp(32px, 6vw, 80px);
@@ -24,7 +25,7 @@
 	--reading-width: min(
 		620px,
 		calc(
-			100vw -
+			min(100vw, var(--site-max-width)) -
 			var(--outer-rail) -
 			var(--outer-rail) -
 			var(--sidebar-width) -
@@ -91,6 +92,12 @@ summary:focus-visible {
 ::selection {
 	background: var(--signal);
 	color: var(--paper);
+}
+
+.site-frame,
+.project-frame {
+	max-width: var(--site-max-width);
+	margin-inline: auto;
 }
 
 .site-frame {
@@ -435,7 +442,6 @@ main section > div > h2 {
 	column-gap: var(--intro-gap);
 	justify-content: space-between;
 	width: 100%;
-	min-height: 64vh;
 }
 #intro > h1 {
 	max-width: var(--reading-width);
@@ -543,6 +549,9 @@ main section > div > h2 {
 }
 .home-callout__content p {
 	margin: 0;
+}
+.home-callout + .home-callout {
+	margin-top: 12px;
 }
 
 .highlight,
@@ -1806,7 +1815,6 @@ details summary {
 	}
 	#intro {
 		display: block;
-		min-height: 0;
 	}
 	#contact {
 		min-height: 0;

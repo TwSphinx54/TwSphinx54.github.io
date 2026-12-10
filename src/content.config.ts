@@ -89,7 +89,7 @@ const home = defineCollection({
 			.optional()
 			.default({}),
 		homeIntroHtml: z.string().optional(),
-		callout: z.string().nullish(),
+		callouts: z.array(z.object({ label: z.string(), html: z.string().trim() })).default([]),
 		acknowledgements: Acknowledgements.optional(),
 		personalPhilosophyHtml: z.string().optional(),
 		academicServices: z.array(AcademicService).optional().default([]),
