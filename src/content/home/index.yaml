@@ -430,17 +430,15 @@ homeIntroHtml: |
   </p>
 
   <p>
-    My research focuses on <em class="highlight">embodied intelligence</em>, 
-    investigating the <em class="highlight">spatial principles</em> that underpin robust perception, reasoning, and action in the physical world.
-    I develop <em class="highlight">scalable learning frameworks</em> that enable <em class="highlight">general-purpose embodied agents</em> to adapt across diverse environments, tasks, and embodiments.
+    My goal is to build agents that learn from experience, understand the physical world, and adapt to unfamiliar situations.
+    My research interests include <em class="highlight">embodied AI</em>, <em class="highlight">world modeling</em>, and <em class="highlight">reinforcement learning</em>.
   </p>
 
 callouts:
   - label: "Research collaboration"
     html: |
-      I’m looking for collaborators to explore world modeling, reinforcement learning, and related topics in embodied AI, either in Singapore or remotely.
-      Master’s and undergraduate students are welcome to reach out.
-      Please <a class="cactus-link" href="mailto:xu.pan@ntu.edu.sg">email me</a> w/ your CV and a brief note about what you’d like to explore.
+      I’m looking for student collaborators to explore world modeling, reinforcement learning, and related topics in embodied AI, either in Singapore or remotely.
+      Please <a class="cactus-link" href="mailto:xu.pan@ntu.edu.sg?subject=%5BEAI%20Colab%5D%20">email me</a> w/ your CV and a brief note about your interests. Start the subject line with <code>[EAI Colab]</code>.
   - label: "Current status"
     html: |
       I am actively seeking Ph.D. opportunities, as well as industry internships and full-time roles. <a class="cactus-link" href="/contact/">Connect with me</a>.
