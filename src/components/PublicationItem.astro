@@ -59,7 +59,7 @@ const parseAuthorName = (authorName: string) => {
 				}
 			</p>
 			<div class="mt-2 flex flex-wrap gap-2">
-				<span class="pub-badge">
+				<span class="pub-badge pub-badge--venue">
 					{
 						venueLogo ? (
 							<Image
@@ -84,14 +84,14 @@ const parseAuthorName = (authorName: string) => {
 							)
 						)
 					}
-					{booktitle}
+					<span>{booktitle}</span>
 				</span>
 
 				{venueRank && <span class="pub-badge">{venueRank}</span>}
 
 				{
 					(semantic_scholar_id || citation) && (
-						<span data-semantic-scholar-id={semantic_scholar_id}>
+						<span class="contents" data-semantic-scholar-id={semantic_scholar_id}>
 							{citation && (
 								<a class="pub-badge" href={citation}>
 									Cite
